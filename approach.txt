@@ -1,0 +1,29 @@
+Problem one involves with building a simple login + register page along with a functional backend, 
+frontend and use of JWT tokens for security
+
+My Approach: 
+1. I have built a react web page that that can be found in /client
+2. react web page stores the user email and password, and uses simple useState hooks to manage user info in a common object
+3. on submitting and registering, the hanleSubmit function takes the email and password and sends to /apip/register route
+4. the server checks if the request is not empty and registers the user
+5. for now, we are using a simple array as  form of databse but we can simply use other trivial solutions like mongodb
+6. server hashes the password before storing for security reasons... using jwt.hash and creating a salt of lentght 10
+7. server generates a jwt token based on the email and password and returns to the frontend
+8. after that the frontend has hold of the token... and now upon clicking login
+9. we will first check in db if the payload is not empty then search the email in our temporary db using filter
+10. if found we will refresh the users token
+11. now the user is logged in 
+12. now comes the good stuff, the jwt token has a purpose to server, that is to protect routes like /protected
+13. only the authorized user haing a valid token can access /protected
+14. this is verified via a authMiddleware function in express, a custom authMiddleware that checks if the request is holding the destired Authorization header
+15. if its there we extract it from Bearer token and verify it agianst our jwt.verify method
+16. if all is good let the user access /protected else return error
+
+Optimization possibilites
+1. tho jwt is the most optimzed Approach (aside from 0Auth), its is far better than jwt Approach as it consumes more memory
+2. one possible way is we can prevent spamming by any user by using AbortController that comes with fetch
+3. we can signal abort in the clean up funciton of useeffect to kill any previous requests before creating a new onw
+4. this can significantly reduce our network hog and optimize performance
+5. theres one more way more for security than optimization, we can usesomething called as HMAC or hash based message auth to make sure the client we are servicing is ours only
+not any impostor, tho cors can handle this issue too
+6. similarly for security, we can make sure to set a cookie using res.setCookie also set crosssite and httpOnly to prevent cross site and sniffing attacks
